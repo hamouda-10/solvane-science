@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+:root {
+  --stage: #150a05;
+  --stage-elevated: #1e1008;
+  --stage-card: #190d07;
+  --glow: #3a1a0c;
+  --ink: #fbeee3;
+  --apricot: #f1b98a;
+  --amber-rim: #c14f09;
+  --muted: rgba(251, 238, 227, 0.64);
+  --line: rgba(251, 238, 227, 0.18);
+  --line-strong: rgba(251, 238, 227, 0.32);
+  --cream: #f6ece2;
+  --cream-ink: #1d110a;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --u: min(calc(100vw / 1440), calc(100vh / 900));
+}
+
+@media (max-width: 820px), (max-aspect-ratio: 3/4) {
+  :root {
+    --u: min(calc(100vw / 430), 1.25px);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--stage);
+  color: var(--ink);
+}
+
+body {
+  font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  background-color: var(--stage);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.font-ruqaa {
+  font-family: "Aref Ruqaa", serif;
+}
+
+.font-sans-ar {
+  font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Solvane Hero Stage & Video Crossfade */
+.solvane-hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 640px;
+  overflow: hidden;
+  background: var(--stage);
+}
+
+.solvane-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: var(--stage);
+  background-image: url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd2ol7oe51mr4n9.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fadf7bc8c-e291-4faa-93f6-582944da24ee.png&w=1920&q=85");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.solvane-bg video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.solvane-bg video#vid {
+  transition: opacity 0.25s linear;
+}
+
+.solvane-bg video.on {
+  opacity: 1;
+}
+
+.solvane-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(21, 10, 5, 0.22) 0%,
+    rgba(21, 10, 5, 0.08) 42%,
+    rgba(21, 10, 5, 0.56) 76%,
+    rgba(21, 10, 5, 0.88) 100%
+  );
+}
+
+@media (max-width: 820px), (max-aspect-ratio: 3/4) {
+  .solvane-bg {
+    background-position: 88% center;
+  }
+  .solvane-bg video {
+    object-position: 88% center;
+  }
+  .solvane-shade {
+    background: linear-gradient(
+      180deg,
+      rgba(21, 10, 5, 0.35) 0%,
+      rgba(21, 10, 5, 0.62) 26%,
+      rgba(21, 10, 5, 0.52) 55%,
+      rgba(21, 10, 5, 0.85) 100%
+    );
+  }
+}
+
+/* Photo sheet cropping */
+.ph {
+  background-image: url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261201_094757_95ba2255-48b2-4933-9e86-8adfe7a072ca.png&w=1000&q=85");
+  background-size: 200% 200%;
+  background-repeat: no-repeat;
+  background-color: #25130a;
+}
+
+.ph.lab {
+  background-position: 0 18%;
+}
+
+.ph.duo {
+  background-position: 100% 0;
+}
+
+/* Intro guard */
+.js-intro .w > span {
+  transform: translateY(115%);
+}
+
+.js-intro .hero-fade {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.js-intro .hero-rule {
+  transform: scaleX(0);
+}
+
+.w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.22em;
+  margin-bottom: -0.22em;
+}
+
+.w > span {
+  display: inline-block;
+}
+
+.sp {
+  display: inline-block;
+  width: 0.26em;
+}
+
+@keyframes spinSlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.solvane-spin {
+  animation: spinSlow 1.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solvane-loader {
+    display: none !important;
+  }
+  .solvane-spin {
+    animation: none !important;
+  }
+  .js-intro .w > span,
+  .js-intro .hero-fade,
+  .js-intro .hero-rule {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #120804;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(241, 185, 138, 0.25);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(241, 185, 138, 0.45);
+}
